@@ -5,20 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AdGuard Home Sync</title>
     <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="stylesheet" href="lib/dashboard.css">
     <link rel="stylesheet" href="lib/logs.css">
     <script defer src="lib/logs.js"></script>
     <script defer src="lib/dashboard.js"></script>
 </head>
 <body>
-<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="sync-icon" viewBox="0 0 24 24">
-        <path d="M21 5v5h-5M3 19v-5h5M4 8a9 9 0 0 1 15-2l2 4M3 14l2 4a9 9 0 0 0 15-2"/>
-    </symbol>
-    <symbol id="shield-icon" viewBox="0 0 24 24">
-        <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5z"/>
-    </symbol>
-</svg>
+{{template "icons.html"}}
 <header>
     <div class="container topbar">
         <img src="logo.svg" width="36" height="36" alt="">
@@ -26,16 +20,16 @@
         <span class="version" title="Build {{.Build}}">{{.Version}}</span>
         <nav aria-label="Resources">
             <a href="https://github.com/bakito/adguardhome-sync#readme" target="_blank" rel="noopener noreferrer" aria-label="Documentation">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+                <svg aria-hidden="true"><use href="#book-icon"/></svg>
                 <span>Documentation</span>
             </a>
             <a href="https://github.com/bakito/adguardhome-sync" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3c-3 1-4.5-1-5-2l-1-1m6 3a4 4 0 0 1 1-3c-4-.5-7-2-7-7 0-1.6.6-3 1.7-4A5 5 0 0 1 5 1.8q2 0 4 1.5a15 15 0 0 1 6 0q2-1.5 4-1.5a5 5 0 0 1 .3 3.2A5.5 5.5 0 0 1 21 9c0 5-3 6.5-7 7a4 4 0 0 1 1 3v3"/></svg>
+                <svg aria-hidden="true"><use href="#github-icon"/></svg>
             </a>
         </nav>
         <button type="button" class="button icon-button" id="theme" aria-label="Toggle dark mode">
-            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 1 1 11 3a7 7 0 0 0 9.9 10Z"/></svg>
+            <svg class="sun" aria-hidden="true"><use href="#sun-icon"/></svg>
+            <svg class="moon" aria-hidden="true"><use href="#moon-icon"/></svg>
         </button>
     </div>
 </header>
@@ -46,7 +40,7 @@
         <div class="actions">
             <span class="checked">Last checked <time id="checked"></time></span>
             <button type="button" class="button icon-button" id="refresh" title="Refresh dashboard" aria-label="Refresh dashboard">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6m6 0a8 8 0 1 0-1.6 6"/></svg>
+                <svg aria-hidden="true"><use href="#refresh-icon"/></svg>
             </button>
             <button type="button" class="button" id="sync" {{if .SyncStatus.SyncRunning}}disabled{{end}}>
                 <svg aria-hidden="true"><use href="#sync-icon"/></svg>
@@ -59,10 +53,7 @@
     <section class="panel" id="instances" aria-label="Instances" data-running="{{.SyncStatus.SyncRunning}}">
         <article class="instance origin" id="origin">
             <span class="node-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="2.5" y="3" width="19" height="7" rx="2"/><rect x="2.5" y="14" width="19" height="7" rx="2"/>
-                    <path d="M6 6.5h1M6 17.5h1"/>
-                </svg>
+                <svg aria-hidden="true"><use href="#origin-icon"/></svg>
             </span>
             <h2>Origin</h2>
             {{template "details" .SyncStatus.Origin}}
@@ -75,7 +66,7 @@
             {{range $i, $r := .SyncStatus.Replicas}}
             <article class="instance replica" id="replica_{{$i}}">
                 <span class="node-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+                    <svg aria-hidden="true"><use href="#replica-icon"/></svg>
                 </span>
                 <h2>Replica</h2>
                 {{template "details" $r}}
@@ -96,12 +87,14 @@
 {{define "details"}}
     <a class="host" href="{{.URL}}" target="_blank" rel="noopener noreferrer">
         <span>{{.Host}}</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14m-1-9H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg>
+        <svg aria-hidden="true"><use href="#external-icon"/></svg>
     </a>
     <span class="state" data-status="{{.Status}}">{{.Status}}</span>
     <span class="protection" data-enabled="{{if .ProtectionEnabled}}{{.ProtectionEnabled}}{{end}}">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <use href="#shield-icon"/><path class="check" d="m8 12 3 3 5-6"/><path class="cross" d="m9 9 6 6m0-6-6 6"/>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+            <use href="#shield-icon"/>
+            <path class="check" d="m5 7.7 2 2 4-4.3"/>
+            <path class="cross" d="m6 5.5 4 4m0-4-4 4"/>
         </svg>
         <span></span>
     </span>
