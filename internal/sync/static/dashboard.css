@@ -273,6 +273,7 @@ h1 { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -.04em; }
 .replica:only-child::before { display: block; height: 0; border-radius: 0; }
 
 .origin::after {
+    z-index: 1;
     right: -5px;
     width: 8px;
     height: 8px;
@@ -281,7 +282,7 @@ h1 { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -.04em; }
     transform: translateY(-3px);
 }
 .replica .node-icon::before {
-    left: -9px;
+    left: -12px;
     width: 8px;
     height: 8px;
     border-right: 2px solid var(--wire);
@@ -298,6 +299,7 @@ h1 { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -.04em; }
     align-items: stretch;
 }
 .replicas:has(.replica:nth-child(4)) { display: contents; }
+#instances:not(:has(.replica)) .origin::after,
 #instances:has(.replica:nth-child(4)) .bridge,
 #instances:has(.replica:nth-child(4)) .instance::before,
 #instances:has(.replica:nth-child(4)) .instance::after,
@@ -346,13 +348,14 @@ footer span::before { content: "·"; margin-inline: 6px; }
     }
     .bridge, .replica::after { display: none; }
     .replicas { margin-left: calc(2 * var(--branch)); }
-    .replica::before, .replica:last-child::before {
+    /* Reset the desktop first and last bends so the stem meets the origin dot. */
+    .replicas .replica::before {
         display: block;
         top: calc(-2px - var(--gap));
         height: calc(50% + 4px + var(--gap));
         border-top: 0;
         border-bottom: 2px solid var(--wire);
-        border-radius: 0 0 0 14px;
+        border-radius: 0 0 0 10px;
     }
     .replica:not(:last-child)::after {
         display: block;

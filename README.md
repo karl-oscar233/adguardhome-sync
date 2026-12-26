@@ -821,6 +821,8 @@ DNS charts have been removed. The optional [Prometheus endpoint](#metrics) remai
 
 ![Sync dashboard with one origin, two replicas and the activity log](docs/dashboard.png)
 
+[View the mobile dashboard](docs/dashboard-mobile.png)
+
 - **Authentication**: Required (if configured)
 - **Response** (`200 OK`): HTML dashboard
 
