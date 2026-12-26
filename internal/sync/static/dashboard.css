@@ -55,8 +55,8 @@ body {
 }
 
 svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     stroke: currentColor;
     stroke-width: 1.8;
     stroke-linejoin: round;
@@ -126,7 +126,7 @@ nav a {
 nav a:hover, .host:hover, .host:hover svg { color: var(--accent); }
 nav::after { content: ""; height: 22px; border-right: 1px solid var(--border); }
 #theme { border: 0; box-shadow: none; color: var(--muted); }
-#theme svg, nav a:last-child svg { width: 21px; height: 21px; }
+#theme svg { width: 22px; height: 22px; }
 [data-theme="dark"] .moon, [data-theme="light"] .sun { display: none; }
 
 main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 34px; }
@@ -230,10 +230,10 @@ h1 { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -.04em; }
     letter-spacing: -.02em;
     overflow-wrap: anywhere;
 }
-.host svg { width: 15px; height: 15px; color: var(--muted); }
+.host svg { width: 16px; height: 16px; color: var(--muted); }
 .state { grid-area: state; justify-self: end; }
 .protection { grid-area: protection; justify-self: end; gap: 5px; font-size: 13px; color: var(--muted); }
-.protection svg { width: 15px; height: 15px; }
+.protection svg { width: 16px; height: 16px; stroke: var(--surface); }
 .protection[data-enabled="true"] svg { color: var(--accent); }
 .protection[data-enabled="false"] { color: var(--warning); }
 .protection:not([data-enabled="false"]) .cross, .protection:not([data-enabled="true"]) .check,
@@ -386,17 +386,17 @@ footer span::before { content: "·"; margin-inline: 6px; }
     .protection { justify-self: start; font-size: 12px; }
     .instance h2 { font-size: 11px; }
     #instances { padding: 14px; --branch: 17px; --gap: 12px; }
-    .node-icon { align-self: start; width: 34px; height: 34px; }
-    .node-icon svg { width: 20px; height: 20px; }
+    .node-icon { align-self: start; width: 36px; height: 36px; }
+    .node-icon svg { width: 22px; height: 22px; }
     .instance { padding: 12px 12px 8px; }
     .state, #summary { font-size: 11px; padding: 3px 7px; }
     footer span { display: block; }
     footer span::before { display: none; }
 }
 @media (max-width: 375px) {
-    .node-icon { width: 0; height: 0; grid-area: 1 / 1; }
-    .node-icon svg { display: none; }
-    .instance { grid-template-columns: 1fr auto; grid-template-areas: "role state" "host host" "protection protection" "issue issue"; }
+    .instance { column-gap: 8px; padding-inline: 10px; }
+    .node-icon { width: 32px; height: 32px; border-radius: 10px; }
+    .node-icon svg { width: 20px; height: 20px; }
 }
 @media (max-width: 360px) {
     .checked { max-width: 90px; }

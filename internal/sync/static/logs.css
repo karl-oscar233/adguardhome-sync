@@ -112,7 +112,7 @@
 }
 
 #logs summary::-webkit-details-marker { display: none; }
-#logs summary svg { color: var(--muted); }
+#logs summary svg { width: 18px; height: 18px; color: var(--muted); }
 #logs details[open] svg { transform: rotate(180deg); }
 .log-time, .log-source, .log-context {
     font: 13px/1.5 var(--mono);
