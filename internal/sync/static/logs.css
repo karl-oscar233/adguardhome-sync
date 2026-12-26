@@ -192,3 +192,8 @@
     .log-time, .log-source { font-size: 12px; }
     .log-context:not(:empty) { margin-left: 10px; }
 }
+
+@media (max-width: 360px) {
+    .log-filters label:first-child svg { display: none; }
+    #log-search { padding-left: 12px; }
+}
