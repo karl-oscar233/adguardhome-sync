@@ -16,7 +16,7 @@
     --warning: #8d5100;
     --warning-soft: #fff3d9;
     --shadow: 0 2px 4px #172f4606, 0 1px 2px #172f4605;
-    --wire: #66b985;
+    --wire: #388f59;
     --dots: #d7e3df;
     --map: #f9fcfb;
     --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -309,6 +309,11 @@ h1 { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -.04em; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+    svg { color: inherit !important; }
+    .protection svg { stroke: Canvas; }
+    .origin::after, .state::before, #summary::before { background: CanvasText; }
 }
 
 footer { padding: 20px 0 28px; text-align: center; color: var(--muted); font-size: 12px; }
